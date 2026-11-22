@@ -110,3 +110,9 @@ AFZ_QA_BROWSER_OWNED=afz-engineering-auth0-qa node tools/qualify-live.mjs
 ```
 
 The pilot remains read-only and uses synthetic records. Reboot autostart is not established; no real drawing integration, production role policy, MFA policy or owner-specific logout test is claimed. The existing public website, hosted HVAC workspace, real project evidence and approvals remain outside this pilot.
+
+## Persistent service preparation — 2026-11-22 ET
+
+A [persistent user unit](systemd/afz-engineering-auth0-pilot.service), [scoped installer](tools/install-user-service.sh) and [rollback instructions](systemd/README.md) are prepared for the canonical ZBook checkout. The host already reports Linger=yes; no login policy change is needed. The installer preserves the existing 192 MiB limit and uses only the same dedicated pilot service.
+
+Status: **prepared, not activated**. AFZ Bridge held the source-preparation command for owner approval because it contains service-changing commands; it did not write these files or alter the running transient pilot. Bash syntax has been checked independently. On-host systemd validation, installation/enabling and runtime checks remain pending. An observed reboot test is not claimed. Apply only this reviewed installer as the normal ZBook user; see the linked instructions.
