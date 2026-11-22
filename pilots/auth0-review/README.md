@@ -22,7 +22,7 @@ tailscale serve --bg --https=19871 --yes http://127.0.0.1:19870
 
 Do not use Funnel or change an existing handler. Use the exact HTTPS origin reported by Tailscale as `PILOT_BASE_URL`.
 
-Current staging result (2026-11-21 ET): the dedicated pilot is active at **https://afz-zbook.tailc9bb62.ts.net:19871/** through its own private Tailscale Serve handler; Funnel is disabled for that port. The owner activated the handler after the initial Bridge authorization denial. The backend remains loopback-only. The service is a transient user unit and does not start automatically after reboot. Do not reset Serve, change another handler or bypass an authorization denial.
+Current staging result (2026-11-22 ET): the dedicated pilot is active at **https://afz-zbook.tailc9bb62.ts.net:19871/** through its own private Tailscale Serve handler; Funnel is disabled for that port. The owner activated the handler after the initial Bridge authorization denial. The backend remains loopback-only. The persistent user unit is enabled under default.target with the user's existing linger setting. Boot startup is configured; an actual host reboot has not been exercised. Do not reset Serve, change another handler or bypass an authorization denial.
 
 ## Connect an Auth0 development application
 
@@ -109,10 +109,14 @@ The run reused existing Playwright core 1.58.2 and Chromium 157.0.8103.50. A sep
 AFZ_QA_BROWSER_OWNED=afz-engineering-auth0-qa node tools/qualify-live.mjs
 ```
 
-The pilot remains read-only and uses synthetic records. Reboot autostart is not established; no real drawing integration, production role policy, MFA policy or owner-specific logout test is claimed. The existing public website, hosted HVAC workspace, real project evidence and approvals remain outside this pilot.
+The pilot remains read-only and uses synthetic records. Reboot autostart is configured as verified below; no real drawing integration, production role policy, MFA policy or owner-specific logout test is claimed. The existing public website, hosted HVAC workspace, real project evidence and approvals remain outside this pilot.
 
-## Persistent service preparation — 2026-11-22 ET
+## Persistent service verified — 2026-11-22 ET
 
-A [persistent user unit](systemd/afz-engineering-auth0-pilot.service), [scoped installer](tools/install-user-service.sh) and [rollback instructions](systemd/README.md) are prepared for the canonical ZBook checkout. The host already reports Linger=yes; no login policy change is needed. The installer preserves the existing 192 MiB limit and uses only the same dedicated pilot service.
+The owner ran the reviewed installer at 00:45 ET. The [persistent user unit](systemd/afz-engineering-auth0-pilot.service) is installed and enabled for the canonical ZBook checkout. The installed definition exactly matches source commit `af85bf0c4ab574c5237ef2ceba18daa5ed94bb7f`. The host's existing Linger=yes setting was preserved. The same dedicated service uses the original 192 MiB memory cap, on-failure restart and NoNewPrivileges setting, with a five-second restart delay.
 
-Status: **prepared, not activated**. AFZ Bridge held the source-preparation command for owner approval because it contains service-changing commands; it did not write these files or alter the running transient pilot. Bash syntax has been checked independently. On-host systemd validation, installation/enabling and runtime checks remain pending. An observed reboot test is not claimed. Apply only this reviewed installer as the normal ZBook user; see the linked instructions.
+Read-only verification confirms active/running, Transient=no, UnitFileState=enabled, the persistent FragmentPath under ~/.config/systemd/user/, a correct default.target.wants link and systemd unit verification exit 0. Private HTTPS home returns 200; the anonymous project list and both project APIs return 401. The real Auth0 connection check passes for discovery/JWKS, exact callback, PKCE, Secure transaction cookies and the login page. The backend listens only on 127.0.0.1:19870 and the dedicated HTTPS handler still has Funnel disabled.
+
+The owner membership map still equals the pre-test baseline; settings and memberships retain mode 0600. The private rollback record is ~/.config/afz-engineering-auth0/service-rollbacks/20261122T054543Z/. See [rollback instructions](systemd/README.md). The one-time installer intentionally requires the matching transient state and should not be rerun against this already-persistent service.
+
+[Verification report](evidence/persistence-verification-20261122.json). No service restart was performed by the verifier and no host reboot was requested or observed. The boot configuration is verified; a completed reboot remains a separate test. The earlier 11 real-user browser scenarios were not rerun during this service-only verification.
