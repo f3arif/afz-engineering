@@ -1,0 +1,14 @@
+[Unit]
+Description=AFZ Engineering private Auth0 review pilot
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AFZ/Engineering/afz-engineering/pilots/auth0-review
+ExecStart=%h/.local/bin/node server.mjs
+Restart=on-failure
+RestartSec=5s
+MemoryMax=192M
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

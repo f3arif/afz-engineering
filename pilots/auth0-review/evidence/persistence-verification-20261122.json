@@ -1,0 +1,50 @@
+{
+  "checkedAtUTC": "2026-11-22T05:48:02.561218+00:00",
+  "installedSourceCommit": "af85bf0c4ab574c5237ef2ceba18daa5ed94bb7f",
+  "ownerRanInstaller": true,
+  "unit": "afz-engineering-auth0-pilot.service",
+  "service": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/home/coolyo/.config/systemd/user/afz-engineering-auth0-pilot.service",
+    "UnitFileState": "enabled",
+    "Transient": "no",
+    "Restart": "on-failure",
+    "RestartUSec": "5s",
+    "MemoryCurrent": "27852800",
+    "MemoryMax": "201326592",
+    "WorkingDirectory": "/home/coolyo/AFZ/Engineering/afz-engineering/pilots/auth0-review",
+    "NoNewPrivileges": "yes"
+  },
+  "enabledForBoot": true,
+  "existingUserLinger": true,
+  "defaultTargetLinkVerified": true,
+  "installedUnitMatchesSource": true,
+  "systemdVerifyExitCode": 0,
+  "ownerMembershipBaselinePreserved": true,
+  "privateFileModes": "0600",
+  "privateHTTPS": {
+    "/": 200,
+    "/api/projects": 401,
+    "/api/projects/sample-a": 401,
+    "/api/projects/sample-b": 401
+  },
+  "backendLoopbackOnly": true,
+  "pilotFunnelEnabled": false,
+  "rollbackRecord": "20261122T054543Z",
+  "realHostRebootTested": false,
+  "serviceRestartPerformedByVerifier": false,
+  "tenantConnection": {
+    "checkedAtUTC": "2026-11-22T05:47:10.740Z",
+    "tenant": "dev-f4a3pyb1wvc7hajf.us.auth0.com",
+    "configurationReady": true,
+    "discoveryVerified": true,
+    "signingKeyCount": 2,
+    "realUserSessionVerified": false,
+    "authorizationCodeAndPKCE": true,
+    "secureTransactionCookies": true,
+    "exactCallback": "https://afz-zbook.tailc9bb62.ts.net:19871/callback",
+    "tenantLoginPageStatus": 200,
+    "anonymousAPIStatus": 401
+  }
+}
