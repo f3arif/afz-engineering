@@ -22,7 +22,7 @@ tailscale serve --bg --https=19871 --yes http://127.0.0.1:19870
 
 Do not use Funnel or change an existing handler. Use the exact HTTPS origin reported by Tailscale as `PILOT_BASE_URL`.
 
-Current staging result (2026-11-20 UTC): the dedicated transient user service is running on loopback. The AFZ Bridge execution identity received a Tailscale authorization error when adding port 19871, so no private HTTPS listener was created. A ZBook administrator must perform that one route addition, or use an SSH forward (`ssh -N -L 19870:127.0.0.1:19870 coolyo@afz-zbook`) and visit `http://localhost:19870/` for a local test. The transient service does not start automatically after reboot. Do not change Tailscale permissions or use another privileged identity to bypass the denial.
+Current staging result (2026-11-21 ET): the dedicated pilot is active at **https://afz-zbook.tailc9bb62.ts.net:19871/** through its own private Tailscale Serve handler; Funnel is disabled for that port. The owner activated the handler after the initial Bridge authorization denial. The backend remains loopback-only. The service is a transient user unit and does not start automatically after reboot. Do not reset Serve, change another handler or bypass an authorization denial.
 
 ## Connect an Auth0 development application
 
@@ -57,13 +57,13 @@ Optional environment overrides: `PILOT_CONFIG_FILE`, `PILOT_MEMBERSHIPS_FILE`, `
 
 Roles identify the assignment; all project operations in this pilot are read-only. Roles do not imply permission to approve, issue, upload or edit anything. They are not a completed production role model.
 
-Sessions use encrypted HttpOnly cookies, SameSite=Lax, Secure on HTTPS, a one-hour rolling idle limit and an eight-hour absolute limit. Login and logout destinations are fixed. Project pages and APIs send `Cache-Control: no-store`. OAuth errors do not reflect tokens, callback parameters or configuration. The loopback backend trusts only a local reverse proxy. Real identity-provider audit logs, MFA policy and tenant logout behavior still need tenant verification.
+Sessions use encrypted HttpOnly cookies, SameSite=Lax, Secure on HTTPS, a one-hour rolling idle limit and an eight-hour absolute limit. Login and logout destinations are fixed. Project pages and APIs send `Cache-Control: no-store`. OAuth errors do not reflect tokens, callback parameters or configuration. The loopback backend trusts only a local reverse proxy. The owner's successful login event was corroborated in Auth0 audit logs. Live tenant logout was checked with two isolated synthetic accounts. MFA policy and owner-specific logout have not been qualified.
 
 ## Verification boundary
 
 `npm test` exercises the actual pinned Auth0 Express SDK against a temporary local OIDC fixture, using RS256 signatures, discovery, JWKS, authorization codes, PKCE, nonce/state and cookie sessions. It tests two users with different project assignments, unassigned users, explicit admin assignments, direct-URL access, immediate revocation, invalid access files, forged cookies, bad signatures, bad nonce, invalid callbacks and logout.
 
-The fixture exists only under `test/`; the running application never imports it. **Passing fixture tests does not verify a real Auth0 tenant.** `/healthz` deliberately does not claim real-tenant verification. Complete a real browser run with two tenant accounts before considering integration with the HVAC workspace.
+The fixture exists only under `test/`; the running application never imports it. **Passing fixture tests does not verify a real Auth0 tenant.** `/healthz` deliberately does not claim real-tenant verification. The separate live qualification below now covers two synthetic users in the actual development tenant. Integration with the HVAC workspace remains a separate decision.
 
 ## Rollback and resource scope
 
@@ -81,10 +81,32 @@ The owner completed Auth0 tenant onboarding and CLI authorization. The dedicated
 
 The connection check reached the real Auth0 sign-in page with HTTP 200. All 17 fixture-based access/security tests also pass. Actual owner/app-user login, callback completion, live project assignment, two real accounts and logout remain unverified. Dashboard administrator identity and pilot application-user identity are separate; project access is granted only to a verified application-user subject.
 
-The already-running transient pilot requires a restart to load its new private settings. The dedicated HTTPS listener is still absent. AFZ Bridge requires approval for a service restart and cannot perform the required Tailscale administrator operation. An owner may activate only this pilot from a normal ZBook terminal with:
+The owner subsequently activated the dedicated HTTPS handler and restarted only this pilot. The actual owner Google login/callback was confirmed from the successful Auth0 event and authenticated screenshot. The verified application-user subject has only a client/sample-a assignment. The owner-supplied phone screenshot at 2026-11-21 15:16 ET shows a single Maple House project card. These later observations supersede the initial activation and unverified-user status above.
+
+## 2026-11-21 23:58 ET — live browser qualification
+
+All **11 live scenarios passed** against the actual private HTTPS application and actual Auth0 development tenant, using two newly created synthetic database users. The tested application source is `67de66d1991b8f4364eef814330632a1d3bad37f`. No owner browser, session, password or cookie was used. No application defect was observed in this run.
+
+| Check | Observed result |
+| --- | --- |
+| Account A and B login/callback | Both complete Universal Login and reach the authenticated project list |
+| Project isolation | A sees only sample-a; B sees only sample-b; cross-project HTML/API requests return 404 |
+| Maple House detail | Correct title, HOLD FINAL ISSUE, and both sample sheet review records |
+| Mobile, landscape, desktop layout | No horizontal overflow or clipped review cards at 390, 844 and 1280 px |
+| Cedar House detail | Correct title and Equipment review record |
+| Session cookies | Secure, HttpOnly and SameSite=Lax |
+| Live revocation | Existing A session returns 403 immediately; B stays authorized; restoring A restores access |
+| Logout A and B | Return to fixed home URL; protected project APIs return 401 |
+| Anonymous identity header | Project APIs stay 401 even with a supplied user-subject header |
+
+Evidence: [machine-readable report](evidence/live-browser-qualification-20261122.json), [mobile review](evidence/auth0-sample-a-mobile-20261122.png), [desktop review](evidence/auth0-sample-a-desktop-20261122.png). Mobile dimensions are browser viewport emulation, distinct from the owner's actual phone project-list screenshot.
+
+The run reused existing Playwright core 1.58.2 and Chromium 157.0.8103.50. A separate task-owned, resource-limited browser container used a fresh temporary profile and loopback CDP; unrelated browser containers were untouched. After verification, both tagged synthetic accounts were blocked, their two temporary project assignments were removed atomically, and the QA container/profile was removed. The membership map exactly matches its pre-test baseline, preserving the owner's client/sample-a grant.
+
+`tools/qualify-live.mjs` records the scenarios without exposing credentials, subjects, cookies, OAuth state or authorization URLs. It requires an owner-only, task-scoped QA state at `~/.config/afz-engineering-auth0/qa-qualification-20261122.json`, active tagged synthetic users, their explicit assignments, and an independently prepared dedicated browser on loopback port 19271. The helper does not provision or unblock users, start a browser, or perform final account cleanup. The completed state is marked cleaned up; repeat runs require preparing a new authorized QA state first. Never substitute the owner's account or browser. With those prerequisites prepared:
 
 ```sh
-systemctl --user restart afz-engineering-auth0-pilot.service && sudo tailscale serve --bg --https=19871 --yes http://127.0.0.1:19870
+AFZ_QA_BROWSER_OWNED=afz-engineering-auth0-qa node tools/qualify-live.mjs
 ```
 
-Before adding the handler, confirm port 19871 is still unused. Do not reset Serve or change another handler. Then verify `https://afz-zbook.tailc9bb62.ts.net:19871/`. Sign-in should reach **AFZ Engineering Review Pilot** in the configured tenant. An unassigned signed-in account is denied project access until its subject is explicitly assigned.
+The pilot remains read-only and uses synthetic records. Reboot autostart is not established; no real drawing integration, production role policy, MFA policy or owner-specific logout test is claimed. The existing public website, hosted HVAC workspace, real project evidence and approvals remain outside this pilot.

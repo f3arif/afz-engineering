@@ -1,0 +1,75 @@
+{
+  "checkedAtUTC": "2026-11-22T04:58:22.105Z",
+  "method": "Isolated Chromium contexts; actual private HTTPS pilot and actual Auth0 development tenant; synthetic database test accounts only",
+  "sourceCommit": "67de66d1991b8f4364eef814330632a1d3bad37f",
+  "ownerSessionUsed": false,
+  "checks": [
+    {
+      "name": "real-account-a-login-and-callback",
+      "status": "passed"
+    },
+    {
+      "name": "real-account-b-login-and-callback",
+      "status": "passed"
+    },
+    {
+      "name": "two-real-account-project-isolation",
+      "status": "passed"
+    },
+    {
+      "name": "mobile-sample-a-review-details",
+      "status": "passed",
+      "viewport": 390,
+      "document": 390
+    },
+    {
+      "name": "landscape-and-desktop-review-layout",
+      "status": "passed",
+      "landscape": {
+        "viewport": 844,
+        "document": 844
+      },
+      "desktop": {
+        "viewport": 1280,
+        "document": 1280
+      }
+    },
+    {
+      "name": "sample-b-review-details",
+      "status": "passed"
+    },
+    {
+      "name": "live-session-cookie-security",
+      "status": "passed"
+    },
+    {
+      "name": "live-revocation-preserves-other-account",
+      "status": "passed"
+    },
+    {
+      "name": "real-account-a-logout",
+      "status": "passed"
+    },
+    {
+      "name": "real-account-b-logout",
+      "status": "passed"
+    },
+    {
+      "name": "anonymous-api-stays-locked",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    "auth0-sample-a-mobile-20261122.png",
+    "auth0-sample-a-desktop-20261122.png"
+  ],
+  "browser": "157.0.8103.50",
+  "success": true,
+  "completedAtUTC": "2026-11-22T04:58:27.456Z",
+  "cleanup": {
+    "syntheticAccountsBlocked": 2,
+    "temporaryMembershipsRemoved": 2,
+    "ownerMembershipsPreserved": true,
+    "qaBrowserRemoved": true
+  }
+}
