@@ -22,13 +22,13 @@
   },
   "files": {
     "index.html": {
-      "sha256": "13fb840fd74f358a6ed2b415a2bb340e9888f906fbbc3ddb2e4bc6656575d2ca"
+      "sha256": "e0688c8a51eb4cc35f82740498d0f70d55c737c9c84bf72289dfb6f178d7c87e"
     },
     "contact.html": {
-      "sha256": "d92069b5ad1aad8c8872ea71057dad1cef6b1d273a077dea7608f2a1855334e7"
+      "sha256": "2a9405cb785c39f052cad35c6c7e6cacfa5056c8504b458b7ef247273bee3718"
     },
     "services.html": {
-      "sha256": "027ff2859e170b7e6530ff72026daf41c8810e87ebb0dd1a32d6a0eb9cb60677"
+      "sha256": "baa4a7f791ce43e9875842d55717f7546b1de5fccd11c4e538381af4d04783f4"
     },
     "afz-ai-widget.js": {
       "sha256": "d970c7ab8172e64c54e30925effab321feca775adfa59724da59098075d390ab"
@@ -46,13 +46,13 @@
       "sha256": "a0a4328df7ae657ef43883aeff0fa4eb7359ae71d6e39133661018269780a578"
     },
     "blog.html": {
-      "sha256": "87fbe0291b27743cf183fa360f667518e84b765734439d091be697478e03995c"
+      "sha256": "00a4ecc94a896270cd91a192d466ed1cb5bc3bcd0a71955a034d9a4ff20848c5"
     },
     "residential-hrv-mechanical-ventilation-ontario.html": {
-      "sha256": "eea3fe0a780756777800421c937bb2b18dd5b3cdf546f99ebd93b941328f75d5"
+      "sha256": "3ecdb3e483065308e29b9a32197cf327c229007317a6670c22e97044109a3c92"
     },
     "hvac-permit-drawings-in-toronto-what-homeowners-contractors-and-renovators-need-before-app-fxnr73.html": {
-      "sha256": "efb2824815943b4b3827e7e253f8cc41645c1bd9d8e742e8759d4101de9fa0af"
+      "sha256": "03e239dc325a8dab4ddb18cb1aa9e8c6e1edb1f59da565fe2b7547dbd99eb787"
     },
     "sitemap.xml": {
       "sha256": "3dd3f01f9772556c43aaf979afed43f2397c356f216886e43ca338c8c93731c2"
