@@ -312,8 +312,15 @@
     'AFZ can help with HVAC and ventilation design, including heat-loss and heat-gain calculations, duct layouts, and HRV/ERV selection. The scope is confirmed after reviewing your project.',
     'AFZ can help with plumbing and hydronic heating design. Share your plans, proposed changes, and available equipment information to discuss the required design scope.',
     'Prepare your project location, building type, a description of the work, available floor plans, existing equipment details, and any permit comments. Early drawings are welcome.',
-    'Use Discuss Your Project on the AFZ website to share your project details and available drawings. Fees and timing are confirmed after reviewing the scope.'
+    'Use Request a quote on the AFZ website (or email design@afzeng.ca) to share your project details and available drawings. Fees and timing are confirmed after reviewing the scope.'
   ];
+
+  var INSTANT_FOLLOW_UP_ANSWERS = {
+    'what information do you need for a quote': 'To prepare a quote, share your Ontario project location, building type, available floor plans (PDF or DWG), a description of the work, and target permit schedule. Use Request a quote or email design@afzeng.ca so an AFZ engineer can confirm scope and fees.',
+    'what information do you need': FAQ_ANSWERS[4],
+    'what project information do you need': FAQ_ANSWERS[4],
+    'what information do you need for permit drawings': FAQ_ANSWERS[4]
+  };
 
   var FAQS = [
     { question: 'What should I prepare before contacting AFZ?', answer: FAQ_ANSWERS[4] },
@@ -1006,8 +1013,8 @@
       onContactPage && contactHandoff
         ? 'Back to enquiry'
         : onContactPage
-          ? 'Continue Your Enquiry'
-          : 'Discuss Your Project';
+        ? 'Continue Your Enquiry'
+        : 'Request a quote';
 
     // AFZ PROJECT QUESTION HANDOFF
     link.addEventListener('click', function (event) {
@@ -1099,11 +1106,15 @@
     var faqIndex = COMMON_QUESTIONS.findIndex(function (question) {
       return question.toLowerCase().replace(/[?!.\s]+$/, '') === normalizedMessage;
     });
-    if (faqIndex >= 0) {
+    var instantAnswer =
+      faqIndex >= 0
+        ? FAQ_ANSWERS[faqIndex]
+        : INSTANT_FOLLOW_UP_ANSWERS[normalizedMessage] || null;
+    if (instantAnswer) {
       if (!previewMode) logQuestionAnalytics(message, source);
-      addMessage(FAQ_ANSWERS[faqIndex], 'bot');
+      addMessage(instantAnswer, 'bot');
       if (!previewMode) {
-        addFollowUpSuggestions(message, FAQ_ANSWERS[faqIndex]);
+        addFollowUpSuggestions(message, instantAnswer);
         addSoftProjectPrompt(message);
       }
       return;
