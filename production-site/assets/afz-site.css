@@ -374,7 +374,9 @@ section{padding:84px 0}
 .ptype img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .ptype:hover img{transform:scale(1.045)}
 .ptype-copy{
-  position:absolute;left:0;right:0;bottom:0;padding:18px 22px 20px;z-index:1;color:#fff;
+  position:absolute;left:0;right:0;bottom:0;min-height:158px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:18px 22px 20px;z-index:1;color:#fff;
   background:linear-gradient(180deg,rgba(11,29,52,.78) 0%,rgba(11,29,52,.95) 100%);
   backdrop-filter:blur(4px);border-top:2px solid var(--cyan);
 }
@@ -883,6 +885,7 @@ footer{background:var(--navy-darkest);color:#B9C8DA}
   .discipline-strip-grid,.grid3,.grid4,.partner-grid,.proc-grid,.dpkg,.ptype-grid,.direct-cards,.cform-row,.fld-grid,.sbody ul{grid-template-columns:1fr}
   .discipline-tile{height:132px}
   .ptype{height:320px}
+  .ptype-copy{min-height:0}
   .service-area-box{padding:28px 22px}
   .cbox{padding:24px 20px}
   .cform{padding:22px 18px}

@@ -22,13 +22,13 @@
   },
   "files": {
     "index.html": {
-      "sha256": "fbbcb917f037f3a8eeabec25d889d4001838c4f949a43d188c3d8d2374a16fa1"
+      "sha256": "17fee8cd8c6db2a5cd5290edaf1931c42e181bb19da3f704f8cd23ae09464691"
     },
     "contact.html": {
-      "sha256": "f28eaac818c8fe5398790d27530160db8bf59789456eb9559f68aba0a6649553"
+      "sha256": "4ae2c5cd934171aabc801e3528f40268f4beb58af8b9920aa5fc7bc24481593c"
     },
     "services.html": {
-      "sha256": "4ddf65b6509d79ee51cd81112f43e82ada4bb4dd4196d259d35c9904d758cc94"
+      "sha256": "8188b6294026b8144d8508c734a71484f536d11d207edec24d4d681a7dafe456"
     },
     "afz-ai-widget.js": {
       "sha256": "d970c7ab8172e64c54e30925effab321feca775adfa59724da59098075d390ab"
@@ -46,13 +46,13 @@
       "sha256": "a0a4328df7ae657ef43883aeff0fa4eb7359ae71d6e39133661018269780a578"
     },
     "blog.html": {
-      "sha256": "3a1395eb39fe6bd075afee85a89958cf7b989e717de4dc0a38b7414fb4d6f853"
+      "sha256": "deced04d1f2fe63dc137991f3bb9a878f5de054606478c3f9185c2084928bac8"
     },
     "residential-hrv-mechanical-ventilation-ontario.html": {
-      "sha256": "1347214d6b7b33a339e2205ea9b9f6b47ed8970094a8d1c83358080419c63192"
+      "sha256": "e04ca1a87bf5bc8f1bfd83fcd766991828778c36e46431859fd802bef2863bf2"
     },
     "hvac-permit-drawings-in-toronto-what-homeowners-contractors-and-renovators-need-before-app-fxnr73.html": {
-      "sha256": "5561d586cae61abd36535dce6e2988d3216fb50abbb7c203567c19a8f03de33a"
+      "sha256": "d8215b1fd86ccc326bd56a1818eec3a760f2e2da260063836fb86be33212282b"
     },
     "sitemap.xml": {
       "sha256": "3dd3f01f9772556c43aaf979afed43f2397c356f216886e43ca338c8c93731c2"
@@ -109,7 +109,7 @@
       "sha256": "2a343edce56ec13899dc99885eec1dea259752543d3ce21945e1efdf8e3546a0"
     },
     "assets/afz-site.css": {
-      "sha256": "91bc98696c209e9859afc36570c6af0d55a7947a59db223f729482339c0f9d64"
+      "sha256": "5c34d61f416d632b5eef78595979142cd1dd6303eefbf6284541dddd72ca3cd2"
     },
     "assets/afz-articles-polish.css": {
       "sha256": "6ba962b3c131c63888bee3f137ae65d830ab3168b508fc5a6913b16d93f09c80"
