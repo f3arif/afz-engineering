@@ -5,7 +5,7 @@
   "files": {
     "afz-ai-widget.js": {
       "bundle": "webchat-source/afz-ai-widget.js.gz.b64",
-      "sha256": "d970c7ab8172e64c54e30925effab321feca775adfa59724da59098075d390ab",
+      "sha256": "82cf5927ae266c198c4a950019bff190372df15d434c627ef91e93c0e0a8adbb",
       "requiredMarkers": [
         "AFZ CHAT SESSION PERSISTENCE",
         "/api/ai-chat",
@@ -30,5 +30,5 @@
     "publicProxy": "Raspberry Pi NPM",
     "trustedClientIpHeader": "X-AFZ-Client-IP"
   },
-  "updatedAt": "2026-09-30"
+  "updatedAt": "2026-12-14"
 }
