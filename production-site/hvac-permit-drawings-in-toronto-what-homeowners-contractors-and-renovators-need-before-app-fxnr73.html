@@ -1573,7 +1573,7 @@
   .statement h2{font-size:clamp(1.85rem,4.2vw,2.9rem);font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.08;max-width:20ch;margin:0 auto 18px}
   .statement .st-sub{color:var(--slate);font-size:1.06rem;max-width:56ch;margin:0 auto;line-height:1.6}
 </style>
-<link rel="stylesheet" href="/assets/afz-articles-polish.css?v=20261213">
+<link rel="stylesheet" href="/assets/afz-articles-polish.css?v=20261214a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2740,10 +2740,18 @@
 (function(){
   var t=document.querySelector('.navtoggle'),n=document.querySelector('header nav');
   if(!t||!n) return;
-  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');}
-  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));});
+  var mq=window.matchMedia('(max-width: 1080px)');
+  function syncNav(){
+    var hidden=mq.matches && !n.classList.contains('open');
+    n.inert=hidden;
+    if(hidden) n.setAttribute('aria-hidden','true'); else n.removeAttribute('aria-hidden');
+  }
+  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');syncNav();}
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));syncNav();});
   n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeNav);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') closeNav();});
+  if(mq.addEventListener) mq.addEventListener('change',syncNav); else mq.addListener(syncNav);
+  syncNav();
 })();
 </script>
 

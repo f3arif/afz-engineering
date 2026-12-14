@@ -85,11 +85,26 @@ header nav .btn{padding:10px 18px;font-size:.88rem}
   header nav{
     position:fixed;inset:82px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;
     background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 22px;
-    transform:translateY(-150%);transition:transform .26s ease;box-shadow:var(--shadow-md);z-index:55;
+    transform:translateY(-150%);visibility:hidden;pointer-events:none;
+    transition:transform .26s ease,visibility .26s ease;box-shadow:var(--shadow-md);z-index:55;
   }
-  header nav.open{transform:translateY(0)}
+  header nav.open{transform:translateY(0);visibility:visible;pointer-events:auto}
   header nav a.link{padding:14px 4px;border-bottom:1px solid var(--line)}
   header nav .btn{margin-top:14px;justify-content:center}
+  footer{padding-bottom:74px}
+  #afz-ai-launcher.afz-ai-launcher-featured{
+    right:14px!important;bottom:14px!important;width:auto!important;max-width:none!important;
+    min-height:44px!important;gap:8px!important;padding:7px 13px 7px 8px!important;
+    border-radius:999px!important;
+  }
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-icon{
+    flex:0 0 30px!important;width:30px!important;height:30px!important;font-size:11px!important;
+  }
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-title{font-size:13px!important;white-space:nowrap!important}
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-subtitle{display:none!important}
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-arrow{
+    flex:0 0 18px!important;width:18px!important;height:18px!important;
+  }
 }
 @media(max-width:640px){
   html{scroll-padding-top:78px}
@@ -101,16 +116,6 @@ header nav .btn{padding:10px 18px;font-size:.88rem}
   header .callus .ct{display:none}
   header .headright{gap:8px}
   #afz-ai-launcher.afz-ai-launcher-featured{
-    right:12px!important;bottom:12px!important;width:auto!important;max-width:166px!important;
-    min-height:44px!important;gap:8px!important;padding:7px 12px 7px 8px!important;
-    border-radius:999px!important;
-  }
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-icon{
-    flex:0 0 30px!important;width:30px!important;height:30px!important;font-size:11px!important;
-  }
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-title{font-size:13px!important}
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-subtitle{display:none!important}
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-arrow{
-    flex:0 0 18px!important;width:18px!important;height:18px!important;
+    right:12px!important;bottom:12px!important;max-width:none!important;
   }
 }

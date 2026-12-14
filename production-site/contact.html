@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/afz-site.css?v=20261213b">
+<link rel="stylesheet" href="/assets/afz-site.css?v=20261214a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -325,10 +325,18 @@
 (function(){
   var t=document.querySelector('.navtoggle'),n=document.querySelector('header nav');
   if(!t||!n) return;
-  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');}
-  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));});
+  var mq=window.matchMedia('(max-width: 1080px)');
+  function syncNav(){
+    var hidden=mq.matches && !n.classList.contains('open');
+    n.inert=hidden;
+    if(hidden) n.setAttribute('aria-hidden','true'); else n.removeAttribute('aria-hidden');
+  }
+  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');syncNav();}
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));syncNav();});
   n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeNav);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') closeNav();});
+  if(mq.addEventListener) mq.addEventListener('change',syncNav); else mq.addListener(syncNav);
+  syncNav();
 })();
 </script>
 
@@ -341,8 +349,8 @@
       er=document.getElementById('afzErr');
 
   function selectExact(select, value) {
-    if (!select || !value) return;
-    Array.prototype.some.call(select.options, function (option) {
+    if (!select || !value) return false;
+    return Array.prototype.some.call(select.options, function (option) {
       if (option.textContent === value) {
         select.value = option.value;
         return true;
@@ -351,14 +359,17 @@
     });
   }
 
-  // Optional URL query-param prefill (overridden below if AFZ AI qualification exists)
+  // Explicit URL query-param prefill takes priority over stale AI chat sessionStorage
+  var explicitType = false;
+  var explicitService = false;
   try {
     var params = new URLSearchParams(window.location.search);
-    selectExact(document.getElementById('ptype'), params.get('type'));
-    selectExact(document.getElementById('svc'), params.get('service'));
+    explicitType = selectExact(document.getElementById('ptype'), params.get('type'));
+    explicitService = selectExact(document.getElementById('svc'), params.get('service'));
   } catch (err) {}
+  var hasExplicitSelection = explicitType || explicitService;
 
-  // AFZ AI PROJECT QUESTION PREFILL
+  // AFZ AI PROJECT QUESTION PREFILL (only when visitor did not explicitly click a different project link)
   try {
     var aiProjectQuestion =
       sessionStorage.getItem(
@@ -369,6 +380,7 @@
       document.getElementById('msg');
 
     if (
+      !hasExplicitSelection &&
       aiProjectQuestion &&
       projectDetails &&
       !projectDetails.value.trim()
@@ -382,14 +394,14 @@
     // Contact form continues if storage is unavailable.
   }
 
-  // AFZ AI PROJECT QUALIFICATION PREFILL
+  // AFZ AI PROJECT QUALIFICATION PREFILL (never overrides explicit URL selection)
   try {
     var qualificationRaw =
       sessionStorage.getItem(
         'afz-ai-project-qualification-v1'
       );
 
-    if (qualificationRaw) {
+    if (qualificationRaw && !hasExplicitSelection) {
       var qualification = JSON.parse(qualificationRaw);
 
       var projectTypeSelect =
@@ -451,10 +463,13 @@
     ok.hidden=true; er.hidden=true;
 
     var data=Object.fromEntries(new FormData(f).entries());
+    data.name=String(data.name||'').trim();
+    data.email=String(data.email||'').trim();
 
     // AFZ LEAD SOURCE TRACKING
     try {
       data.lead_source =
+        !hasExplicitSelection &&
         sessionStorage.getItem(
           'afz-ai-project-question-v1'
         )
@@ -463,8 +478,13 @@
     } catch (err) {
       data.lead_source = 'Website';
     }
-    if(!data.name || !data.email){
-      er.textContent='Please enter your name and email.'; er.hidden=false; return;
+    var nameEl=f.querySelector('input[name="name"]'),
+        emailEl=f.querySelector('input[name="email"]');
+    if(!data.name){
+      er.textContent='Please enter your name.'; er.hidden=false; if(nameEl) nameEl.focus(); return;
+    }
+    if(!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email) || (emailEl && !emailEl.checkValidity())){
+      er.textContent='Please enter a valid email address.'; er.hidden=false; if(emailEl) emailEl.focus(); return;
     }
 
     var label=btn.innerHTML;

@@ -236,7 +236,7 @@ header nav .btn{padding:10px 18px;font-size:.88rem}
   display:grid;place-items:center;font-weight:700;font-size:.95rem;
 }
 .hp-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:flex-start;gap:6px 14px;flex-wrap:wrap;
   padding-top:14px;border-top:1px solid rgba(255,255,255,.14);
   font-size:.83rem;color:#B8CCE0;
 }
@@ -438,6 +438,42 @@ section{padding:84px 0}
 .pstep-card:nth-child(even) .pnum{background:var(--cyan-deep)}
 .pstep-card h3{font-size:1.08rem;font-weight:700}
 .pstep-card p{color:var(--slate);font-size:.91rem;line-height:1.58}
+
+/* Compact Partner Callout Bar (inside Process section) */
+.partner-strip{
+  margin-top:28px;background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--cyan);border-radius:var(--r);
+  padding:22px 26px;box-shadow:var(--shadow-sm);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
+}
+.partner-strip-copy{max-width:60ch}
+.partner-strip-copy .pbadge{margin-bottom:8px}
+.partner-strip-copy h3{font-size:1.12rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.partner-strip-copy p{color:var(--slate);font-size:.92rem;line-height:1.55}
+.partner-strip-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Compact Service Area Ribbon (inside Insights & FAQ section) */
+.area-ribbon{
+  margin-top:34px;background:var(--navy-darker);color:#fff;border-radius:var(--r);
+  padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:16px 24px;box-shadow:var(--shadow-sm);
+}
+.area-ribbon-head{max-width:44ch}
+.area-ribbon-head .eyebrow{color:var(--cyan-light)}
+.area-ribbon-head .eyebrow::before{background:var(--cyan-light)}
+.area-ribbon-head p{color:#CDE0F2;font-size:.9rem;margin-top:6px;line-height:1.55}
+.area-ribbon .city-pills{flex:1;min-width:260px}
+.area-ribbon .city-pill{font-size:.78rem;padding:5px 11px}
+
+/* Streamlined Insights + FAQ separator */
+.sub-band{margin-top:44px;padding-top:40px;border-top:1px solid var(--line)}
+.sub-band .sec-head{margin-bottom:26px}
+.ptype-link{display:block;color:inherit;text-decoration:none}
+.ptype-link .ptype-cta{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  font-family:var(--f-head);font-size:.82rem;font-weight:700;color:var(--cyan-light);
+}
+.ptype-link:hover .ptype-cta{color:#fff}
 
 /* Deliverables */
 .dpkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -841,21 +877,37 @@ footer{background:var(--navy-darkest);color:#B9C8DA}
   header nav{
     position:fixed;inset:82px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;
     background:#fff;border-bottom:1px solid var(--line);padding:12px 24px 22px;
-    transform:translateY(-150%);transition:transform .26s ease;box-shadow:var(--shadow-md);z-index:55;
+    transform:translateY(-150%);visibility:hidden;pointer-events:none;
+    transition:transform .26s ease,visibility .26s ease;box-shadow:var(--shadow-md);z-index:55;
   }
-  header nav.open{transform:translateY(0)}
+  header nav.open{transform:translateY(0);visibility:visible;pointer-events:auto}
   header nav a.link{padding:14px 4px;border-bottom:1px solid var(--line)}
   header nav .btn{margin-top:14px;justify-content:center}
-  .hero-inner{grid-template-columns:1fr;gap:30px;padding:48px 36px 56px}
+  .hero-inner{grid-template-columns:1fr;gap:24px;padding:34px 36px 46px}
   .hero-copy{max-width:100%}
+  footer{padding-bottom:74px}
+  /* Keep floating AI launcher compact on tablets and phones so it never blocks CTAs or email links */
+  #afz-ai-launcher.afz-ai-launcher-featured{
+    right:14px!important;bottom:14px!important;width:auto!important;max-width:none!important;
+    min-height:44px!important;gap:8px!important;padding:7px 13px 7px 8px!important;
+    border-radius:999px!important;
+  }
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-icon{
+    flex:0 0 30px!important;width:30px!important;height:30px!important;font-size:11px!important;
+  }
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-title{font-size:13px!important;white-space:nowrap!important}
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-subtitle{display:none!important}
+  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-arrow{
+    flex:0 0 18px!important;width:18px!important;height:18px!important;
+  }
 }
 
 @media(max-width:920px){
   .grid3,.partner-grid,.proc-grid,.dpkg,.ptype-grid{grid-template-columns:1fr 1fr}
   .grid4{grid-template-columns:1fr 1fr}
-  .appr,.contact .wrap,.service-area-inner,.cwrap,.srow,.insights-grid,.faq-grid{grid-template-columns:1fr;gap:30px}
+  .appr,.contact .wrap,.service-area-inner,.cwrap,.srow,.insights-grid,.faq-grid{grid-template-columns:1fr;gap:24px}
   .srow.flip .sfig{order:0}
-  .foot{grid-template-columns:1fr 1fr;gap:30px}
+  .foot{grid-template-columns:1fr 1fr;gap:28px}
 }
 
 @media(max-width:640px){
@@ -868,45 +920,43 @@ footer{background:var(--navy-darkest);color:#B9C8DA}
   .brand .bt .eng{font-size:.64rem;letter-spacing:.26em}
   .callus .ct{display:none}
   .headright{gap:8px}
-  section{padding:58px 0}
-  .hero-inner{padding:36px 20px 52px;gap:26px}
-  .hero h1{font-size:clamp(1.9rem,7.6vw,2.45rem);line-height:1.1}
-  .hero .lede{font-size:.98rem;margin-bottom:22px}
-  .hero-cta{flex-direction:column;align-items:stretch}
-  .hero-cta .btn{width:100%;min-height:48px}
-  .hero-trust{grid-template-columns:1fr;gap:8px}
-  .hero-panel{padding:20px 18px}
+  section{padding:44px 0}
+  .sec-head{margin-bottom:24px}
+  .hero-inner{padding:28px 20px 40px;gap:22px}
+  .hero h1{font-size:clamp(1.8rem,7.2vw,2.3rem);line-height:1.1;margin:12px 0 12px}
+  .hero .lede{font-size:.96rem;margin-bottom:18px}
+  .hero-cta{flex-direction:column;align-items:stretch;margin-bottom:18px;gap:10px}
+  .hero-cta .btn{width:100%;min-height:46px}
+  .hero-trust{grid-template-columns:1fr 1fr;gap:8px 10px;padding-top:14px}
+  .hero-trust span{font-size:.74rem;white-space:nowrap}
+  .hero-panel{padding:18px 16px}
+  .hp-item{padding:11px 12px}
   .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat{padding:18px 10px;border-left:0}
+  .stat{padding:16px 10px;border-left:0}
   .stat:nth-child(even){border-left:1px solid rgba(255,255,255,.11)}
   .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.11)}
   .stat b{font-size:1.12rem}
   .stat span{font-size:.68rem;letter-spacing:.03em}
   .discipline-strip-grid,.grid3,.grid4,.partner-grid,.proc-grid,.dpkg,.ptype-grid,.direct-cards,.cform-row,.fld-grid,.sbody ul{grid-template-columns:1fr}
+  .svc{padding:22px 20px}
+  .pstep-card{padding:20px 18px}
+  .partner-strip{padding:20px 18px}
+  .area-ribbon{padding:20px 18px;margin-top:26px}
+  .area-ribbon .city-pills{min-width:0}
+  .sub-band{margin-top:32px;padding-top:28px}
   .discipline-tile{height:132px}
-  .ptype{height:320px}
-  .ptype-copy{min-height:0}
+  .ptype{height:260px}
+  .ptype-copy{min-height:0;padding:18px 18px 20px}
   .service-area-box{padding:28px 22px}
   .cbox{padding:24px 20px}
   .cform{padding:22px 18px}
   .comply{padding:24px 20px;flex-direction:column;align-items:flex-start}
-  .foot{grid-template-columns:1fr;padding:46px 0 30px}
-  .foot-serve .wrap,.foot-bar .wrap{padding:18px 20px}
-  .phead{padding:46px 0 42px}
+  .foot{grid-template-columns:1fr;padding:42px 0 26px}
+  .foot-serve .wrap,.foot-bar .wrap{padding:16px 20px}
+  .phead{padding:42px 0 38px}
   .btn{white-space:normal;text-align:center}
-  /* Keep floating AI launcher compact on phones so it never covers hero text/CTAs */
   #afz-ai-launcher.afz-ai-launcher-featured{
-    right:12px!important;bottom:12px!important;width:auto!important;max-width:166px!important;
-    min-height:44px!important;gap:8px!important;padding:7px 12px 7px 8px!important;
-    border-radius:999px!important;
-  }
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-icon{
-    flex:0 0 30px!important;width:30px!important;height:30px!important;font-size:11px!important;
-  }
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-title{font-size:13px!important}
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-subtitle{display:none!important}
-  #afz-ai-launcher.afz-ai-launcher-featured .afz-ai-launcher-arrow{
-    flex:0 0 18px!important;width:18px!important;height:18px!important;
+    right:12px!important;bottom:12px!important;max-width:none!important;
   }
 }
 

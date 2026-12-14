@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/afz-site.css?v=20261213b">
+<link rel="stylesheet" href="/assets/afz-site.css?v=20261214a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -314,14 +314,58 @@
     </div>
   </section>
 
-  <section class="sec-alt" style="padding:52px 0">
+  <section class="sec-alt" id="deliverables">
     <div class="wrap">
-      <div class="comply" style="margin-top:0">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Deliverables</span>
+        <h2>Standard project deliverables</h2>
+        <p>Coordinated, P.Eng.-sealed mechanical documents prepared for municipal plan examiners and installing contractors.</p>
+      </div>
+      <div class="dpkg">
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+          <h3>Sealed drawing set</h3>
+          <p>P.Eng.-stamped HVAC, plumbing, and hydronic plans, riser diagrams, and installation details coordinated on architectural backgrounds.</p>
+          <span class="tag">Sealed &middot; PDF + DWG</span>
+        </div>
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg></div>
+          <h3>Equipment &amp; fixture schedules</h3>
+          <p>Complete schedules for furnaces, heat pumps, RTUs, HRV/ERVs, boilers, pumps, hoods, and plumbing fixtures with sizing and performance data.</p>
+          <span class="tag">Schedules</span>
+        </div>
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 18v-2"/><path d="M12 18v-5"/><path d="M16 18v-7"/></svg></div>
+          <h3>Load calculation report</h3>
+          <p>CSA F280-12 residential or commercial block and zone heat-loss and heat-gain calculations supporting all specified equipment capacities.</p>
+          <span class="tag">Load Report</span>
+        </div>
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></div>
+          <h3>Ventilation design summary</h3>
+          <p>Code-compliant ventilation documentation, including residential Mechanical Ventilation Design Summaries (MVDS) and commercial ASHRAE 62.1 outdoor-air calculations.</p>
+          <span class="tag">MVDS / ASHRAE 62.1</span>
+        </div>
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3>Site Review Reports (SRR)</h3>
+          <p>P.Eng.-sealed field review reports issued during rough-in and final construction confirming general conformance with the sealed drawings.</p>
+          <span class="tag">Field Conformance</span>
+        </div>
+        <div class="dfile reveal">
+          <div class="di"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+          <h3>Permit submission package</h3>
+          <p>Sealed plans, load reports, schedules, and applicable energy compliance summaries organized for municipal portal submission.</p>
+          <span class="tag">Permit-Ready</span>
+        </div>
+      </div>
+
+      <div class="comply reveal">
         <div class="ct"><div class="l">Design standards</div><b>Applicable Ontario &amp; Canadian codes</b></div>
         <div class="stds">
           <span class="std">Ontario Building Code</span>
           <span class="std">SB-10 / SB-12</span>
-          <span class="std">ASHRAE</span>
+          <span class="std">ASHRAE 62.1 &amp; 55</span>
           <span class="std">CSA F280 &amp; B149</span>
           <span class="std">NFPA 96</span>
         </div>
@@ -401,10 +445,18 @@
 (function(){
   var t=document.querySelector('.navtoggle'),n=document.querySelector('header nav');
   if(!t||!n) return;
-  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');}
-  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));});
+  var mq=window.matchMedia('(max-width: 1080px)');
+  function syncNav(){
+    var hidden=mq.matches && !n.classList.contains('open');
+    n.inert=hidden;
+    if(hidden) n.setAttribute('aria-hidden','true'); else n.removeAttribute('aria-hidden');
+  }
+  function closeNav(){n.classList.remove('open');t.setAttribute('aria-expanded','false');syncNav();}
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));syncNav();});
   n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeNav);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') closeNav();});
+  if(mq.addEventListener) mq.addEventListener('change',syncNav); else mq.addListener(syncNav);
+  syncNav();
 })();
 </script>
 <script>
